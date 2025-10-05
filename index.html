@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلام قربونت برم الهی :)</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tahoma', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-box {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            color: #60a5fa;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .login-subtitle {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .form-label {
+            display: block;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.8);
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .error-message {
+            color: #ef4444;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .main-content {
+            display: none;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            color: #60a5fa;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .welcome-message {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .sidebar {
+            position: fixed;
+            right: -300px;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(15px);
+            border-left: 2px solid rgba(59, 130, 246, 0.3);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(59, 130, 246, 0.8);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(59, 130, 246, 1);
+            transform: scale(1.1);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            color: #60a5fa;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateX(-5px);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+        }
+
+        .poem-item, .promise-item {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #fbbf24;
+            transition: all 0.3s ease;
+        }
+
+        .poem-item:hover, .promise-item:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .moon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .moon {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 30px;
+            height: 30px;
+            background: rgba(245, 158, 11, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 20px;
+            height: 20px;
+            background: rgba(245, 158, 11, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 80px rgba(251, 191, 36, 0.6);
+        }
+
+        .moon:active {
+            transform: scale(0.95);
+        }
+
+        .love-message {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #fbbf24;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .night-sounds {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #94a3b8;
+        }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(239, 68, 68, 0.8);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 1);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 30px;
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .welcome-message {
+                font-size: 1.2rem;
+            }
+            
+            .moon {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .sidebar {
+                width: 250px;
+                right: -250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
+                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.3"/>
+                </svg>
+                <h1 class="login-title">عاشقتما</h1>
+                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.3"/>
+                </svg>
+            </div>
+            <p class="login-subtitle">منتی بر دل بنده حقیر بزار با دستای کوچولوت کامل کن اینجارو:)</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">اسم دختر قشنگم:</label>
+                    <input type="text" class="form-input" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">عددی که عاشقتم:</label>
+                    <input type="password" class="form-input" id="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        راعبرت بیا تو🗣️
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="white" stroke-width="1.5" fill="white" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                </button>
+                
+                <div class="error-message" id="errorMessage">
+                    پیشت فقط ستایشم میتونه بیاد داخل.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="3" y1="6" x2="21" y2="6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <line x1="3" y1="12" x2="21" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <line x1="3" y1="18" x2="21" y2="18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        
+        <button class="logout-btn" onclick="logout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            بای بای :(؟
+        </button>
+        
+        <div class="sidebar" id="sidebar">
+            <h3 style="color: #60a5fa; text-align: center; margin-bottom: 30px;">داشبورد🗣️</h3>
+            
+            <a href="#" class="menu-item" onclick="showSection('welcome')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                    <polyline points="9,22 9,12 15,12 15,22" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                </svg>
+                خوش اومدی گل دختررررر
+            </a>
+            
+            <a href="#" class="menu-item" onclick="showSection('poems')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                    <polyline points="14,2 14,8 20,8" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="#60a5fa" stroke-width="2"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="#60a5fa" stroke-width="2"/>
+                    <polyline points="10,9 9,9 8,9" stroke="#60a5fa" stroke-width="2"/>
+                </svg>
+                شعرهای کوچولو
+            </a>
+            
+            <a href="#" class="menu-item" onclick="showSection('promises')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#60a5fa" stroke-width="1.5" fill="none"/>
+                </svg>
+                قول‌ها
+            </a>
+            
+            <a href="#" class="menu-item" onclick="showSection('moon')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                </svg>
+                ماه:)
+            </a>
+        </div>
+
+        <div class="container">
+            <!-- Welcome Section -->
+            <div id="welcome" class="content-section active">
+                <div class="header">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.3"/>
+                        </svg>
+                        <h1 class="welcome-title">میمیرم براتا:)</h1>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <p class="welcome-message">سلام عشق دل من خوش اومدی ببم :)</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; color: #94a3b8; font-size: 1.1rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#ef4444" stroke-width="1.5" fill="#ef4444" fill-opacity="0.3"/>
+                        </svg>
+                        <span>الهی من بمیرم برات :)</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#ef4444" stroke-width="1.5" fill="#ef4444" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poems Section -->
+            <div id="poems" class="content-section">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.1"/>
+                        <polyline points="14,2 14,8 20,8" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                        <line x1="16" y1="13" x2="8" y2="13" stroke="#60a5fa" stroke-width="2"/>
+                        <line x1="16" y1="17" x2="8" y2="17" stroke="#60a5fa" stroke-width="2"/>
+                        <polyline points="10,9 9,9 8,9" stroke="#60a5fa" stroke-width="2"/>
+                    </svg>
+                    <h2 class="section-title">شعرهای کوچولو</h2>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.1"/>
+                        <polyline points="14,2 14,8 20,8" stroke="#60a5fa" stroke-width="2" fill="none"/>
+                        <line x1="16" y1="13" x2="8" y2="13" stroke="#60a5fa" stroke-width="2"/>
+                        <line x1="16" y1="17" x2="8" y2="17" stroke="#60a5fa" stroke-width="2"/>
+                        <polyline points="10,9 9,9 8,9" stroke="#60a5fa" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div id="poems-container"></div>
+            </div>
+
+            <!-- Promises Section -->
+            <div id="promises" class="content-section">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.2"/>
+                    </svg>
+                    <h2 class="section-title">قول‌ها:)</h2>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#60a5fa" stroke-width="2" fill="#60a5fa" fill-opacity="0.2"/>
+                    </svg>
+                </div>
+                <div id="promises-container"></div>
+            </div>
+
+            <!-- Moon Section -->
+            <div id="moon" class="content-section">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="#fbbf24" stroke-width="2" fill="#fbbf24" fill-opacity="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="section-title">ماه </h2>
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke="#fbbf24" stroke-width="2" fill="#fbbf24" fill-opacity="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="night-sounds">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2z" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+                            <path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+                            <circle cx="12" cy="13" r="3" stroke="#94a3b8" stroke-width="1.5" fill="#94a3b8" fill-opacity="0.2"/>
+                        </svg>
+                        <p>همیشه عاشقم باش لطفا نرو:)...</p>
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+                            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="moon-container">
+                    <div class="moon" onclick="showLoveMessage()"></div>
+                    <div class="love-message" id="loveMessage">
+                        روی ماه بزن بانو لطفا  :)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (username === 'ستایش' && password === '919') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                errorMessage.style.display = 'none';
+            } else {
+                errorMessage.style.display = 'block';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Poems data
+        const poems = [
+            "دل من جای تو خالی است همیشه\nبی تو این عالم ویرانه است همیشه",
+            "عشق تو در دلم جای گرفته\nجان من قربان روی تو باد",
+            "چشمان تو مثل ستاره می‌درخشد\nدل من برای تو می‌تپد",
+            "تو نور چشمان منی عزیزم\nبدون تو زندگی بی‌معنی است",
+            "عشق تو در رگ و پی من جاری است\nتو همه عالم من هستی",
+            "دل من خانه عشق توست\nجان من فدای تو باد",
+            "تو ماه من، تو خورشید منی\nتو همه دنیای من هستی",
+            "عشق تو مثل باران بهاری\nدل مرا سرسبز کرده است",
+            "چشمان تو دریای عشق است\nدل من در آن غرق شده",
+            "تو گل سرخ باغ دل منی\nعطر تو جان مرا معطر کرده",
+            "عشق تو آتش در دل من\nسوزان و پاک و بی‌انتها",
+            "تو نغمه‌ای در گوش جانم\nآواز عشق تو جاودانه",
+            "دل من قفسی است برای عشق تو\nتو پرنده آزاد این قفس",
+            "تو نسیم صبح بهاری\nدل مرا زنده کرده‌ای",
+            "عشق تو چون نور خورشید\nتاریکی دل را روشن کرده",
+            "تو دریای بی‌کران عشقی\nمن قطره‌ای در این دریا",
+            "چشمان تو آسمان شب است\nپر از ستاره و رویا",
+            "تو باغ گل دل منی\nهر نفس من عطر تو",
+            "عشق تو موسیقی جان است\nدل من رقصان بر این آهنگ",
+            "تو کتاب عشق منی\nهر صفحه‌ات پر از زیبایی",
+            "دل من خانه امن توست\nتو پناهگاه جان من",
+            "تو رنگین‌کمان بعد از باران\nزیبایی تو چشم مرا نوازد",
+            "عشق تو چشمه آب حیات\nجان مرا سیراب کرده",
+            "تو ستاره راه منی\nبدون تو گمراه می‌شوم",
+            "دل من باغچه عشق توست\nتو باغبان این باغچه",
+            "تو نور امید در تاریکی\nراه مرا روشن می‌کنی",
+            "عشق تو دریای آرام است\nدل من کشتی در این دریا",
+            "تو پرنده آزاد آسمانی\nدل من آشیان تو",
+            "چشمان تو مثل الماس\nدرخشان و گرانبها",
+            "تو نسیم عاشقانه‌ای\nموهای دل مرا نوازی",
+            "عشق تو آتش مقدس است\nدل مرا پاک کرده",
+            "تو گل یاس باغ عشق\nعطرت جان مرا مست کرده",
+            "دل من کعبه عشق توست\nتو قبله جان من",
+            "تو خورشید صبح امید\nشب غم مرا روشن کردی",
+            "عشق تو باران رحمت است\nزمین دل مرا سبز کرده",
+            "تو پروانه رنگارنگی\nدور شمع دل من می‌چرخی",
+            "چشمان تو اقیانوس عمیق\nدل من غواص این اقیانوس",
+            "تو نغمه عاشقانه‌ای\nگوش جان من نوازی",
+            "عشق تو کوه استوار است\nدل من دامنه این کوه",
+            "تو ماهی زیبای دریا\nدل من صدف تو",
+            "دل من آسمان توست\nتو ابر سفید این آسمان",
+            "تو گل سرخ عاشقانه\nخار تو هم جان من",
+            "عشق تو طوفان مهربان\nدل مرا به حرکت آورده",
+            "تو کبوتر سفید صلح\nدل من آشیان تو",
+            "چشمان تو چراغ راه است\nمسیر عشق مرا روشن کرده",
+            "تو نسیم بهاری عشق\nگل‌های دل مرا شکفته کردی",
+            "عشق تو رودخانه جاری\nدل من کناره این رود",
+            "تو پرنده خوش‌آواز عشق\nصبح دل مرا آواز می‌خوانی",
+            "دل من باغ انتظار توست\nتو بهار این باغ",
+            "تو ستاره شب آرزو\nآسمان دل مرا روشن کردی"
+        ];
+
+        // Promises data
+        const promises = [
+            "قول میدم که همیشه پیشت باشم",
+            "ترکت نکنم هیچ وقت",
+            "قول میدم پیشرفت کنم کنارت بمونم",
+            "قول میدم همیشه حمایتت کنم",
+            "قول میدم عاشقت بمونم تا ابد",
+            "قول میدم خوشحالیت رو تضمین کنم",
+            "قول میدم همیشه گوش بدم بهت",
+            "قول میدم احترامت رو نگه دارم",
+            "قول میدم رویاهات رو حمایت کنم",
+            "قول میدم صادق باشم باهات",
+            "قول میدم مراقبت کنم ازت",
+            "قول میدم همیشه درکت کنم",
+            "قول میدم بهترین نسخه خودم باشم برات",
+            "قول میدم عشقمون رو محافظت کنم",
+            "قول میدم همیشه کنارت باشم تو سختی‌ها",
+            "قول میدم خندت رو برگردونم وقتی غمگینی",
+            "قول میدم اولویت اول زندگیم باشی",
+            "قول میدم همیشه ارزشت رو بدونم",
+            "قول میدم آینده روشنی بسازم برامون",
+            "قول میدم عشقم هیچ وقت کم نشه"
+        ];
+
+        // Love messages data
+        const loveMessages = [
+            "عاشقتم :)",
+            "بهت افتخار میکنم :)",
+            "تو دختر کوچولوی منی :)",
+            "ماه منی :)",
+            "قربون چشمای قهوه ایت ببم :)",
+            "نور چشمامی  :)",
+            "جونم فدات :)",
+            "همه عالمم تویی :)",
+            "قلب من مال توئه :)",
+            ".  به جون ستایش میمیرم بدون تو نمی‌تونم :)",
+            "تو بهترین اتفاق زندگیمی :)",
+            "عشق واقعی منی :)",
+            "تو آرامش منی :)",
+            "دلم برات تنگ یه ذره شده :)",
+            "تو خوشبختی منی :)",
+            "چشمات قشنگ ترین چیز دنیاست :)",
+            "صدات قشنگ ترین اهنگ داخل  گوشمه :)",
+            "لبخندت جون میده بهم :)",
+            "تو انرژی مثبت منی :)",
+            "باهات احساس امنیت میکنم :)",
+            "تو ستایش منی خدای منی  :)",
+            "عاشق بوی بدنتم هنوز بوت رو لباس و کشمه :)",
+            "دستات نرم ترین چیز دنیاست :)",
+            "تو رنگ زندگی منی :)",
+            "باهات همه چی قشنگ تره :)",
+            "تو آینده منی :)",
+            "ما برای هم ساخته شدیما :)",
+            "تو معجزه زندگی منی :)",
+            "عاشق اینم که مراقب همدیگه ایم :)",
+            "تو غرور منی :)",
+            "زن خودمیا :)",
+            "کامل ترین دختر دنیایی :)",
+            "قلبم برا توعه ها  :)",
+            "ایشالا زوتر بچه دار شیم🗣️ :)",
+            "باهات می‌خوام پیر شم :)",
+            "تو خانواده منی :)",
+            "عاشق طرز فکرتم :)",
+            "تو قوی ترین آدمی که می‌شناسم :)",
+            "ارامش یعنی تو  :)",
+            "تو زیباترین خاطره منی :)",
+            "عاشق اینم که چقدر مهربونی :)",
+            "تو امید منی :)",
+            "باهات دنیا قشنگ تره :)",
+            "تو عشق بی‌قید و شرط منی :)",
+            "عاشق گرفتن دستاتم :)",
+            "تو همه چیز منی :)",
+            "باتوخوشبختما :)",
+            "تو نصف دیگه منی :)",
+            "عاشق همه چیزتم :)",
+            "تو برای همیشه منی :)"
+        ];
+
+        let currentMessageIndex = 0;
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Close sidebar
+            document.getElementById('sidebar').classList.remove('open');
+            
+            // Load content if needed
+            if (sectionName === 'poems' && !document.getElementById('poems-container').innerHTML) {
+                loadPoems();
+            } else if (sectionName === 'promises' && !document.getElementById('promises-container').innerHTML) {
+                loadPromises();
+            }
+        }
+
+        // Load poems
+        function loadPoems() {
+            const container = document.getElementById('poems-container');
+            poems.forEach((poem, index) => {
+                const poemDiv = document.createElement('div');
+                poemDiv.className = 'poem-item';
+                poemDiv.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top: 5px; flex-shrink: 0;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#ef4444" stroke-width="1.5" fill="#ef4444" fill-opacity="0.3"/>
+                        </svg>
+                        <div style="font-size: 1.1rem; line-height: 1.8; white-space: pre-line; flex: 1;">
+                            ${poem}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(poemDiv);
+            });
+        }
+
+        // Load promises
+        function loadPromises() {
+            const container = document.getElementById('promises-container');
+            promises.forEach((promise, index) => {
+                const promiseDiv = document.createElement('div');
+                promiseDiv.className = 'promise-item';
+                promiseDiv.innerHTML = `
+                    <div style="font-size: 1.2rem; color: #fbbf24; display: flex; align-items: center; gap: 15px;">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#10b981" stroke-width="1.5" fill="#10b981" fill-opacity="0.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>${promise}</span>
+                    </div>
+                `;
+                container.appendChild(promiseDiv);
+            });
+        }
+
+        // Show love message
+        function showLoveMessage() {
+            const messageElement = document.getElementById('loveMessage');
+            const message = loveMessages[currentMessageIndex];
+            
+            messageElement.style.transform = 'scale(0.8)';
+            messageElement.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                messageElement.textContent = message;
+                messageElement.style.transform = 'scale(1)';
+                messageElement.style.opacity = '1';
+            }, 150);
+            
+            currentMessageIndex = (currentMessageIndex + 1) % loveMessages.length;
+        }
+
+        // Initialize
+        createStars();
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989d84b735d9adb5',t:'MTc1OTY3MzU5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
